@@ -379,7 +379,7 @@ q.oninput=e=>{const t=e.target;if(t.id==='f-tel'&&t.selectionStart===t.value.len
 kb.onclick=old;$('#orqa').onclick=()=>{S.xato='';S.keyin=false;if(S.undash)S.undash=false;else if(S.n)S.n--;else S.ochiq=false;chiz()};$('#yop').onclick=()=>{if(S.n===5)S=yangi();S.ochiq=false;chiz()};
 $$('[data-yoz]').forEach(b=>b.onclick=()=>{S.ochiq=true;chiz()});addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ochiq){S.ochiq=false;chiz()}});
 /* yaqinlarga yuborish: domen olingach SAYT ga manzil yoziladi */
-const ILOVA='https://t.me/IbnSinoQabul_bot/maktab',SAYT=TG?ILOVA:'https://ibnsinoedu.github.io/maktab/';
+const ILOVA='https://t.me/IbnSinoQabul_bot?startapp',SAYT=TG?ILOVA:'https://ibnsinoedu.github.io/maktab/';
 const yub=$('#yub'),manzil=()=>SAYT||location.href.split('#')[0],xabar=()=>L("Ibn Sino xususiy maktabi. 7–11-sinflarga qabul. Narxi, yashash sharoiti va ro'yxatdan o'tish:",'Частная школа Ибн Сино. Приём в 7–11 классы. Цены, проживание и запись:');
 const yubOch=()=>{$('#yt').href='https://t.me/share/url?url='+encodeURIComponent(manzil())+'&text='+encodeURIComponent(xabar());$('#yw').href='https://wa.me/?text='+encodeURIComponent(xabar()+' '+manzil());$('#yn').textContent=L('Havolani nusxalash','Скопировать ссылку');$('#yi').textContent=SAYT?'':L('Bu namuna: havola domen olingach hammaga ochiladi','Это образец: ссылка откроется всем после покупки домена');yub.classList.add('on');$('#yt').focus()};
 $$('[data-ulash]').forEach(b=>b.onclick=async()=>{if(!TG&&SAYT&&navigator.share){try{await navigator.share({title:'Ibn Sino',text:xabar(),url:SAYT});return}catch(e){if(e.name==='AbortError')return}}yubOch()});
