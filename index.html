@@ -330,11 +330,14 @@ kv.onclick=()=>{kv.setAttribute('aria-checked',kv.getAttribute('aria-checked')!=
 let TELH=false;const tel=()=>{const l=TELH?TEL:TEL.slice(0,3);$('#qong').href='tel:'+TEL[0].replace(/[^+\d]/g,'');$('#tel').innerHTML=l.map(x=>{const r=x.replace(/\D/g,'').slice(-9);return`<a href="tel:+998${r}">+998 ${r.replace(/(..)(...)(..)(..)/,'$1 $2 $3 $4')}<span>${L("Qo'ng'iroq",'Позвонить')}</span></a>`}).join('')+(TELH||TEL.length<4?'':`<button id="telk">${L(`Yana ${TEL.length-3} ta raqam`,`Ещё ${TEL.length-3} номера`)} ↓</button>`);const b=$('#telk');if(b)b.onclick=()=>{TELH=true;tel()}};
 /* bo'limlar */
 /* video o'zi boshlanadi; telefon to'xtatsa (quvvat tejash), o'rniga rasmlar almashib turadi */
-const lavha=$('#lavha'),rasmlar=()=>{if(!qv.paused||lavha.firstChild||matchMedia('(prefers-reduced-motion:reduce)').matches)return;lavha.innerHTML=[1,2,3,4,5,6,7].map((n,i)=>`<img src="img/k${n}.webp" alt="" style="animation-delay:${i*3}s">`).join('')};
+const lavha=$('#lavha'),L0=performance.now(),tinch=matchMedia('(prefers-reduced-motion:reduce)').matches;let PL=0;
+/* video tushguncha: birinchi kadr darrov sekin yaqinlashib turadi, cho'zilsa rasmlar almashadi */
+if(!tinch)lavha.innerHTML='<img src="img/qahramon.webp" alt="" style="animation-delay:-.7s">';
+const rasmlar=()=>{if(PL||tinch||lavha.children.length>1)return;const el=(performance.now()-L0)/1000+.7;if(!lavha.firstChild)lavha.innerHTML='<img src="img/qahramon.webp" alt="" style="animation-delay:-'+el%21+'s">';lavha.insertAdjacentHTML('beforeend',[2,3,4,5,6,7].map((n,i)=>`<img src="img/k${n}.webp" alt="" style="animation-delay:${(i+1)*3-el%21}s">`).join(''))};
 const oyna=()=>{if(document.hidden||!$('#v-maktab').classList.contains('on')||!qv.paused)return;qv.muted=true;const p=qv.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError')rasmlar()})};
-qv.defaultMuted=true;qv.addEventListener('playing',()=>{lavha.innerHTML=''});
+qv.defaultMuted=true;qv.addEventListener('playing',()=>{PL=1;lavha.style.transition='opacity .5s';lavha.style.opacity=0;setTimeout(()=>{if(PL)lavha.innerHTML='';lavha.style.opacity=''},600)});
 for(const x of['loadedmetadata','canplay'])qv.addEventListener(x,oyna);for(const x of['load','pageshow'])addEventListener(x,oyna);document.addEventListener('visibilitychange',oyna);for(const x of['touchend','click'])addEventListener(x,oyna,{passive:true});
-setTimeout(oyna,300);setTimeout(()=>{oyna();setTimeout(rasmlar,600)},7000);
+setTimeout(oyna,300);setTimeout(()=>{oyna();rasmlar()},2600);
 const yol=()=>{const n=location.hash.slice(1),v=$('#v-'+(/^(oqish|yashash|narx|savol)$/.test(n)?n:'maktab'));$$('.view').forEach(x=>x.classList.toggle('on',x===v));$$('.bar nav a').forEach(a=>a.hash==='#'+v.id.slice(2)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const b=BOR&&$('#'+BOR);BOR='';if(b)b.scrollIntoView();else if(n==='video')$('#s-video').scrollIntoView();else scrollTo(0,0);chipYoq();if(v.id==='v-maktab')oyna();else qv.pause()};
 addEventListener('hashchange',yol);yol();
 /* ro'yxatdan o'tish */
