@@ -115,13 +115,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #kun h2{margin-bottom:6px}.lik{position:relative;width:min(100%,340px);margin:18px auto 8px;touch-action:pan-y;cursor:grab}.lik svg{display:block;width:100%}
 .lik div{position:absolute;inset:31%;display:grid;place-content:center;color:#122a63;pointer-events:none}.lik output{font:700 34px/1 "El Messiri",serif;font-variant-numeric:tabular-nums}
 #ish{font:700 26px/1.1 "El Messiri",serif}#izoh{min-height:3em;max-width:32ch;margin:6px auto 0}
-.soatlar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}.soatlar button{border-radius:14px;background:#ffffff26;color:#fff;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;padding:0}.soatlar [aria-pressed=true]{background:#fff;color:#0b1f52}
+.soatlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}.soatlar button{border-radius:14px;background:#ffffff26;color:#fff;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;padding:0}.soatlar [aria-pressed=true]{background:#fff;color:#0b1f52}
 #vaqt{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 </style>
 <section class="p" id="kun"><h2 data-t="k0">Maktabda bir kun</h2><p data-t="k1">Soatni bosing yoki likopchani aylantiring</p>
 <div class="lik" id="lik"><svg viewBox="0 0 320 320" aria-hidden="true"><g id="plate"></g></svg><div><output id="soat">8:00</output></div></div>
 <div class="soatlar" id="soatlar" role="group" aria-label="Kun vaqti"></div><p id="ish" style="margin-top:18px" aria-live="polite"></p><p id="izoh"></p>
-<input type="range" id="vaqt" tabindex="-1" min="0" max="1425" step="15" value="480" aria-label="Kun vaqti"></section>
+<input type="range" id="vaqt" tabindex="-1" min="360" max="1200" step="15" value="480" aria-label="Kun vaqti"></section>
 <a class="keyingi" href="#yashash"><span data-t="kn">Keyingisi</span><b data-t="m2">Yashash</b><i aria-hidden="true">→</i></a>
 </section>
 
@@ -297,14 +297,14 @@ const likop=ich=>`<circle cx="160" cy="166" r="150" fill="#00103a" opacity=".22"
 const xy=(m,r)=>{const a=(m/1440*360+90)*Math.PI/180;return[160+r*Math.cos(a),160+r*Math.sin(a)]};
 const yoy=(a,b,r)=>{const[p,q]=[xy(a,r),xy(b,r)];return`M${p}A${r} ${r} 0 ${b-a>720?1:0} 1 ${q}`};
 $('#plate').innerHTML=likop(' ')+`<path d="${yoy(360,1200,120)}" stroke="#d2373f" stroke-width="7" fill="none" stroke-linecap="round"/>`+[[360,'6'],[720,'12'],[1080,'18'],[0,'0']].map(([m,t])=>{const p=xy(m,120);return`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#f8fdfd" stroke="#17429b" stroke-width="2"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#122a63">${t}</text>`}).join('')+`<circle id="mun" r="15" fill="#d2373f" stroke="#fff" stroke-width="4"/>`;
-const kunlar=()=>{const tun=[L('Tun','Ночь'),L('Komendantlar tekshirib turadi, kech vaqtda ko\'chaga chiqarilmaydi.','Коменданты проверяют, поздно вечером на улицу не отпускаем.')];return[[0,...tun],[360,L('Darslar boshlanadi','Начало занятий'),L('Kimyo, biologiya, ona tili, matematika, tarix.','Химия, биология, родной язык, математика, история.')],[720,L('Tushlik','Обед'),L('Ovqat yotoqxonada pishirib beriladi.','Еду готовят в общежитии.')],[780,L('Yana darslar','Снова уроки'),L('Imtihon har kuni va har hafta bo\'ladi.','Экзамены каждый день и каждую неделю.')],[1200,L('Darslar tugadi','Занятия окончены'),L('Kechki ovqat ham yotoqxonada tayyorlab beriladi.','Ужин тоже готовят в общежитии.')],[1320,...tun]]};
+const kunlar=()=>{return[[360,L('Darslar boshlanadi','Начало занятий'),L('Kimyo, biologiya, ona tili, matematika, tarix.','Химия, биология, родной язык, математика, история.')],[720,L('Tushlik','Обед'),L('Ovqat yotoqxonada pishirib beriladi.','Еду готовят в общежитии.')],[780,L('Yana darslar','Снова уроки'),L('Imtihon har kuni va har hafta bo\'ladi.','Экзамены каждый день и каждую неделю.')],[1200,L('Darslar tugadi','Занятия окончены'),L('Kechki ovqat ham yotoqxonada tayyorlab beriladi.','Ужин тоже готовят в общежитии.')]]};
 let KUN=kunlar();
-const SOAT=[360,720,840,1200,1320];$('#soatlar').onclick=e=>{const b=e.target.closest('button');if(b){vaqt.value=b.dataset.v;kunChiz();$(`#soatlar [data-v="${b.dataset.v}"]`).focus()}};
+const SOAT=[360,720,840,1200];$('#soatlar').onclick=e=>{const b=e.target.closest('button');if(b){vaqt.value=b.dataset.v;kunChiz();$(`#soatlar [data-v="${b.dataset.v}"]`).focus()}};
 const OSM=[[0,[9,20,58]],[300,[20,40,98]],[390,[196,92,84]],[480,[26,122,150]],[720,[16,118,158]],[1020,[22,104,150]],[1170,[186,84,72]],[1260,[34,36,92]],[1440,[9,20,58]]];
 const vaqt=$('#vaqt'),kunChiz=()=>{const m=+vaqt.value,k=KUN.findLast(x=>x[0]<=m),i=OSM.findIndex(x=>x[0]>m),[a,b]=[OSM[i-1],OSM[i]],t=(m-a[0])/(b[0]-a[0]);
 $('#soat').value=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');$('#ish').textContent=k[1];$('#izoh').textContent=k[2];$('#soatlar').innerHTML=SOAT.map(x=>`<button data-v="${x}" aria-pressed="${KUN.findLast(y=>y[0]<=x)===k}">${x/60}:00</button>`).join('');$('#kun').style.background=`rgb(${a[1].map((c,j)=>Math.round(c+(b[1][j]-c)*t))})`;const p=xy(m,120);$('#mun').setAttribute('cx',p[0]);$('#mun').setAttribute('cy',p[1])};
 vaqt.oninput=kunChiz;
-const lik=$('#lik'),bur=e=>{const r=lik.getBoundingClientRect();let a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI-90;a=(a+720)%360;vaqt.value=Math.round(a/360*1440/15)*15%1440;kunChiz()};
+const lik=$('#lik'),bur=e=>{const r=lik.getBoundingClientRect();let a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI-90;a=(a+720)%360;const m=Math.round(a/360*1440/15)*15%1440;vaqt.value=m>1200||m<60?1200:Math.max(360,m);kunChiz()};
 lik.onpointerdown=e=>{lik.setPointerCapture(e.pointerId);bur(e)};lik.onpointermove=e=>{if(lik.hasPointerCapture(e.pointerId))bur(e)};
 /* tanlovlar */
 const seg=(id,f)=>{const b=$$(id+' button');let n=0;const s=i=>{n=i;b.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));f(i)};b.forEach((x,i)=>x.onclick=()=>s(i));return()=>n};
