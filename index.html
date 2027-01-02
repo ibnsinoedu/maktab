@@ -282,7 +282,7 @@ const qoldi=()=>{const m=String(M.uz['Qabul kuni']||DUZ['Qabul kuni']).toLowerCa
 const OYRU=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 /* galereya */
 const G=[['g1','Maktab binosi','Здание школы'],['g2','Katta zalda imtihon','Экзамен в большом зале'],['g3','Har kuni yozma ish','Письменные работы каждый день'],['g6','Doskada masala','Задача у доски'],['g4','Diqqat bilan','С полным вниманием'],['g7','Birga tayyorlanamiz','Готовимся вместе'],['g5','Sinfda test','Тест в классе'],['g8','Maktab ichki zali','Внутренний зал школы']];
-const rsrc=x=>/^(blob:|https:)/.test(x)?x:`img/${x}.webp`;const gal=()=>{$('#gal').innerHTML=G.map((g,i)=>`<figure><img src="${esc(rsrc(g[0]))}" alt="" ${i>1?'loading="lazy"':''}><figcaption>${esc(L(g[1],g[2]))}</figcaption></figure>`).join('')};
+const rsrc=x=>/^(blob:|https:)/.test(x)?x:`img/${x}.webp`;let RY='data-r';const rasmOch=()=>{if(RY==='src')return;RY='src';$$('[data-r]').forEach(i=>{i.src=i.dataset.r;i.removeAttribute('data-r')})};const gal=()=>{$('#gal').innerHTML=G.map((g,i)=>`<figure><img ${RY}="${esc(rsrc(g[0]))}" alt=""><figcaption>${esc(L(g[1],g[2]))}</figcaption></figure>`).join('')};
 const kq=$('#kq'),kat=$('#katta'),yopK=()=>{kat.classList.remove('on');document.body.style.overflow=''};
 $('#gal').onclick=e=>{const f=e.target.closest('figure');if(!f)return;const i=[...f.parentNode.children].indexOf(f);kq.innerHTML=G.map(g=>`<figure><img src="${esc(rsrc(g[0]))}" alt="">${esc(L(g[1],g[2]))}</figure>`).join('');kat.classList.add('on');document.body.style.overflow='hidden';kq.scrollLeft=i*kq.clientWidth;$('#ky').focus()};
 $('#ky').onclick=yopK;addEventListener('keydown',e=>{if(!kat.classList.contains('on'))return;if(e.key==='Escape')yopK();if(e.key==='ArrowRight'||e.key==='ArrowLeft')kq.scrollBy({left:(e.key==='ArrowRight'?1:-1)*kq.clientWidth,behavior:'smooth'})});
@@ -318,7 +318,7 @@ $('#hal').innerHTML=[[166,'#0f3585',L('Milliy gvardiya','Нацгвардия')]
 seg('#bola',i=>{BOLA=i;qor()});
 /* videolar */
 let V=[['https://youtu.be/4O_PhJXfREI','v1','Maktabimiz bilan tanishing','Знакомство с нашей школой'],['https://youtu.be/X8Z8vWmJAg8','v2','Bitiruvchilarimiz bugun qayerda?','Где сейчас наши выпускники?']];
-const vid=()=>{$('#vids').innerHTML=V.map(v=>`<a class="vid" href="${esc(v[0])}" target="_blank" rel="noopener"><img src="${esc(rsrc(v[1]))}" alt="" loading="lazy"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#fff"/><path d="M31 24v28l23-14z" fill="#d2373f"/></svg><h3>${esc(L(v[2],v[3]))}</h3></a>`).join('')};
+const vid=()=>{$('#vids').innerHTML=V.map(v=>`<a class="vid" href="${esc(v[0])}" target="_blank" rel="noopener"><img ${RY}="${esc(rsrc(v[1]))}" alt=""><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#fff"/><path d="M31 24v28l23-14z" fill="#d2373f"/></svg><h3>${esc(L(v[2],v[3]))}</h3></a>`).join('')};
 /* narx va telefonlar */
 let NARX=[1800000,600000],TEL=['+998944443366','+998948553366','+998334443366','+998916590793','+998916660601'];
 const kv=$('#kv'),pul=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ')+L(" so'm",' сум'),narx=()=>{const k=kv.getAttribute('aria-checked')==='true';$('#tol').innerHTML=`<dt>${L("Maktab to'lovi va repetitorlik kurslari",'Оплата школы и репетиторские курсы')}</dt><dd>${pul(NARX[0])}</dd><dt>${L("Yotoqxona xizmati",'Общежитие')}</dt><dd${k?'>'+pul(NARX[1]):' class="yo">'+L('kerak emas','не нужна')}</dd>`};
@@ -396,6 +396,7 @@ BQ.qoy();
 const tgSoz=()=>{if(!TG||!TG.openLink)return;document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(!a)return;e.preventDefault();/^https:\/\/t\.me\//.test(a.href)?TG.openTelegramLink(a.href):TG.openLink(a.href)},true);
 try{TG.setHeaderColor('#0b1f52');TG.setBottomBarColor&&TG.setBottomBarColor(matchMedia('(prefers-color-scheme:dark)').matches?'#0c1838':'#fbfdfc')}catch(_){}
 const bb=TG.BackButton;if(bb){const q=()=>S.ochiq||(location.hash&&location.hash!=='#maktab');const k=()=>q()?bb.show():bb.hide();bb.onClick(()=>{if(S.ochiq)(S.n===5?$('#yop'):$('#orqa')).click();else location.hash='#maktab';setTimeout(k,50)});addEventListener('hashchange',k);document.addEventListener('click',()=>setTimeout(k,50));k()}};tgSoz();addEventListener('tgtayyor',tgSoz);
+{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();rasmOch()}},{rootMargin:'150px'});o.observe($('#gal'));o.observe($('#vids'));qv.addEventListener('canplaythrough',()=>setTimeout(rasmOch,300),{once:true});setTimeout(rasmOch,12000)}
 /* boshlash */
 const h=window.claude?.hot;h?.snapshot?.(()=>({...S,yubor:false,til:TIL}));
 const start=d=>{let x='uz';try{x=localStorage.til||'uz'}catch(_){}if(d&&d.til)x=d.til;if(d&&d.ochiq)S={...S,...d};tilQoy(x)};
