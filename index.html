@@ -101,7 +101,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .fan{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}.fan li{background:var(--tile);border-radius:12px;padding:9px 14px;font-weight:600}
 .afz{list-style:none;margin:20px 0 0;padding:0}.afz li{padding:14px 0;border-top:1px solid var(--line)}.afz b{display:block;font:700 20px/1.2 "El Messiri",serif}
 </style>
-<section class="p" id="s-fan"><h2 data-t="f0">Nima o'qitiladi?</h2>
+<section class="p" id="s-fan"><h2 data-t="f0">Chuqurlashtirilgan fanlar</h2>
 <ul class="fan"><li data-t="f1">Biologiya</li><li data-t="f2">Kimyo</li><li data-t="f3">Ona tili</li><li data-t="f4">Tarix</li><li data-t="f5">Matematika</li></ul>
 <p class="note" style="margin-top:12px" data-m="Ta'lim tili">Fanlar o'zbek va rus tilida o'tiladi</p>
 <ul class="afz"><li><b data-t="a1">Sertifikat guruhi</b><span data-t="a1p">Sertifikatga tayyorlaymiz, grantga kirish imkoniyati ko'payadi.</span></li><li><b data-t="a2">Repetitorlik kurslari</b><span data-t="a2p">Qo'shimcha mashg'ulotlar.</span></li></ul></section>
@@ -244,7 +244,7 @@ const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelecto
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let TIL='uz',M={uz:{},ru:{}};const L=(u,r)=>TIL==='ru'?r:u;
 const RU={ch:'Приём',h1:'Частная школа Ибн Сино',h1p:'7–11 классы. Ферганская область, Риштан',t189:'Высший балл для поступления в вуз. Достигнем его вместе с вашим ребёнком.',g0:'Жизнь школы',k0:'Один день в школе',k1:'Нажмите время или поверните тарелку',
-f0:'Чему учим?',f1:'Биология',f2:'Химия',f3:'Родной язык',f4:'История',f5:'Математика',a1:'Сертификатная группа',a1p:'Готовим к сертификату, шансов на грант больше.',a2:'Репетиторские курсы',a2p:'Дополнительные занятия.',
+f0:'Углублённые предметы',f1:'Биология',f2:'Химия',f3:'Родной язык',f4:'История',f5:'Математика',a1:'Сертификатная группа',a1p:'Готовим к сертификату, шансов на грант больше.',a2:'Репетиторские курсы',a2p:'Дополнительные занятия.',
 z0:'Вы всегда в курсе',z1:'Пришёл ли на урок?',z1p:'Сообщим по SMS или в Telegram.',z2:'Как учится?',z2p:'Экзамены каждый день и каждую неделю. Результаты в Telegram-канале.',z3:'Учёба ухудшилась?',z3p:'Сразу пишите учителю, номера есть в канале.',
 b0:'В какую группу?',b1:'Знаний мало',b2:'Средние',b3:'Хорошие',b5:'Учим с нуля',b4:'На приёме проверим знания',
 y0:'Ваш ребёнок в надёжных руках',y1:'Кого привезёте?',y2:'Сына',y3:'Дочь',y4:'Под охраной 24 часа',y6:'В нашей школе учатся ребята из всех областей',
