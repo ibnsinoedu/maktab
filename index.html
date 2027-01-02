@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 </style>
 <div class="hero"><video id="qv" poster="img/qahramon.webp" preload="none" autoplay muted loop playsinline aria-label="Maktab binosi, o'quvchilar, direktor va oq xalatdagi talabalar"></video><script>(()=>{let b=0;const q=()=>{if(b)return;b=1;qv.preload='auto';qv.src=innerWidth>=900?'img/qahramon-keng.mp4':'img/qahramon-tik.mp4'};q()})()</script><div id="lavha" aria-hidden="true"></div><img id="belgi" src="img/logo.webp" alt="Ibn Sino Education belgisi" draggable="false"><a id="boshq" hidden href="#boshqaruv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg>Boshqaruv</a>
 <div><span class="chip"><span data-t="ch">Qabul</span>: <span data-m="Qabul kuni" data-qisqa>3-yanvar</span><span id="qoldi"></span></span><h1 data-t="h1">Ibn Sino xususiy maktabi</h1><p data-t="h1p">7–11-sinflar. Farg'ona viloyati, Rishton</p></div></div>
-<div class="top"><b>189</b><p data-t="t189">Universitetga kirishdagi eng yuqori ball. Sizning farzandingiz bilan birgalikda.</p></div>
+<div class="top"><b>189</b><p data-t="t189">Universitetga kirishdagi eng yuqori ball. Sizning farzandingiz bilan birgalikda erishamiz.</p></div>
 
 <div id="bizn" hidden></div>
 <style>
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 <div class="zal"><img src="img/g8.webp" loading="lazy" alt="Maktab ichki zali"><h2 data-t="y0">Farzandingiz yolg'iz qolmaydi</h2></div>
 <nav class="chiplar"><a href="#" data-joy="s-uy" data-t="c5">Yotoqxona</a><a href="#" data-joy="s-himoya" data-t="c6">Himoya</a><a href="#" data-joy="s-uzoq" data-t="c7">Uzoqdan kelsa</a></nav>
 <section class="p" id="s-uy"><h2 data-t="y1">Kimni olib kelasiz?</h2><div class="seg" id="bola"><button aria-pressed="true" data-t="y2">O'g'lim</button><button aria-pressed="false" data-t="y3">Qizim</button></div><div class="kar" id="qor"></div><h3 style="margin:28px 0 12px" data-t="y9">O'g'il-qizlarga bir xil</h3><div class="kar" id="umum"></div></section>
-<section class="p naz" id="s-himoya"><h2 data-t="y4">24 soat himoyada</h2><div class="hal"><svg viewBox="0 0 340 340" role="img" aria-label="Farzandingiz markazda, atrofida yotoqxona, komendantlar, uchastkavoy va Milliy gvardiya xodimi" id="hal"></svg></div><p style="margin-top:16px" data-t="y5">Kech vaqtda ko'chaga chiqarilmaydi. Ota-onalarni maktab qabulxonasida kutib olamiz.</p></section>
+<section class="p naz" id="s-himoya"><h2 data-t="y4">24 soat himoyada</h2><div class="hal"><svg viewBox="0 0 340 340" role="img" aria-label="Farzandingiz markazda, atrofida yotoqxona, komendantlar, uchastkavoy va Milliy gvardiya xodimi" id="hal"></svg></div></section>
 <section class="p" id="s-uzoq"><h2 data-t="y6">Uzoqdan kelasizmi?</h2><ul class="qor"><li><b data-t="y7">Hamma viloyatdan kelishadi</b><span data-t="y7p">Yarmiga yaqini Andijondan.</span></li><li><b data-t="y8">Har hafta uyga javob beriladi</b><span data-t="y8p">Taksi uyigacha olib borib qo'yadi.</span></li></ul></section>
 <a class="keyingi" href="#narx"><span data-t="kn">Keyingisi</span><b data-t="m4">Narx va qabul</b><i aria-hidden="true">→</i></a>
 
@@ -246,11 +246,11 @@ const API='https://script.google.com/macros/s/AKfycbzligRIfdEG7HWhHJurN2SIp9mm31
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let TIL='uz',M={uz:{},ru:{}};const L=(u,r)=>TIL==='ru'?r:u;
-const RU={ch:'Приём',h1:'Частная школа Ибн Сино',h1p:'7–11 классы. Ферганская область, Риштан',t189:'Высший балл для поступления в вуз. Вместе с вашим ребёнком.',g0:'Жизнь школы',k0:'Один день в школе',k1:'Нажмите время или поверните тарелку',
+const RU={ch:'Приём',h1:'Частная школа Ибн Сино',h1p:'7–11 классы. Ферганская область, Риштан',t189:'Высший балл для поступления в вуз. Достигнем его вместе с вашим ребёнком.',g0:'Жизнь школы',k0:'Один день в школе',k1:'Нажмите время или поверните тарелку',
 f0:'Чему учим?',f1:'Биология',f2:'Химия',f3:'Родной язык',f4:'История',f5:'Математика',a1:'Сертификатная группа',a1p:'Готовим к сертификату, шансов на грант больше.',a2:'Репетиторские курсы',a2p:'Дополнительные занятия.',
 z0:'Вы всегда в курсе',z1:'Пришёл ли на урок?',z1p:'Сообщим по SMS или в Telegram.',z2:'Как учится?',z2p:'Экзамены каждый день и каждую неделю. Результаты в Telegram-канале.',z3:'Учёба ухудшилась?',z3p:'Сразу пишите учителю, номера есть в канале.',
 b0:'В какую группу?',b1:'Знаний мало',b2:'Средние',b3:'Хорошие',b5:'Учим с нуля',b4:'На приёме проверим знания',
-y0:'Ваш ребёнок не останется один',y1:'Кого привезёте?',y2:'Сына',y3:'Дочь',y4:'Под охраной 24 часа',y5:'Поздно вечером на улицу не отпускаем. Родителей встречаем в приёмной школы.',y6:'Едете издалека?',y7:'Едут из всех областей',y7p:'Почти половина из Андижана.',y8:'Каждую неделю отпускаем домой',y8p:'Такси довозит до самого дома.',
+y0:'Ваш ребёнок не останется один',y1:'Кого привезёте?',y2:'Сына',y3:'Дочь',y4:'Под охраной 24 часа',y6:'Едете издалека?',y7:'Едут из всех областей',y7p:'Почти половина из Андижана.',y8:'Каждую неделю отпускаем домой',y8p:'Такси довозит до самого дома.',
 r0:'Наши правила',r1:'Телефоны запрещены',r1p:'Даже кнопочные, а также планшеты и часы со звонком. С ребёнком вы говорите по телефону общежития.',r2:'Поведение',r2p:'Мальчики и девочки между собой не общаются.',r3:'Одежда',r4:'Результаты учёбы',r4p:'С отстающим занимаемся дополнительно. Если не помогает, говорим с вами, и ученика забирают из школы.',
 v0:'Видео',obu:'Подпишитесь',n0:'Сколько платить?',n1:'Общежитие',n2:'Обед и ужин входят',n3:'Месяцы приёма',q0:'Как проходит',q1:'Вы записываетесь',q1p:'Прямо здесь, за 1 минуту.',q2:'Приезжаете вместе',q2p:'Вместе выберем подходящую группу.',q3:'Начинается учёба',q3p:'Коменданты заселяют в общежитие.',y9:'Для всех одинаково',
 n9:'Приём',n10:'Начало занятий',n11:'Ученик приезжает с родителями',n12:'Дополнительная информация',n16:'Позвонить',n13:'Адрес',n14:'Выберите карту, она покажет дорогу',n15:'Написать в Telegram',lic:'Проверить лицензию',licp:'№ 0275, 30.08.2021. Госреестр',s0:'Частые вопросы',
